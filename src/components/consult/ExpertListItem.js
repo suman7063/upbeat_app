@@ -1,9 +1,12 @@
 import React from 'react';
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
 import { colors } from '../../theme/colors';
 
-const ExpertListItem = ({ expert }) => (
+const ExpertListItem = ({ expert }) => {
+  const navigation = useNavigation();
+  return (
   <View style={styles.card}>
     <View style={styles.imgWrap}>
       <Image source={{ uri: expert.img }} style={styles.img} />
@@ -24,16 +27,23 @@ const ExpertListItem = ({ expert }) => (
 
     <View style={styles.right}>
       <Text style={styles.price}>@{expert.price}/min</Text>
-      <TouchableOpacity style={[styles.btn, styles.bookBtn]}>
+      <TouchableOpacity
+        style={[styles.btn, styles.bookBtn]}
+        onPress={() => navigation.navigate('BookNow', { expert, mode: 'book' })}
+      >
         <Text style={styles.bookText}>Book slot</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={[styles.btn, styles.callBtn]}>
+      <TouchableOpacity
+        style={[styles.btn, styles.callBtn]}
+        onPress={() => navigation.navigate('BookNow', { expert, mode: 'call' })}
+      >
         <Text style={styles.callText}>Call now</Text>
       </TouchableOpacity>
       <Text style={styles.wait}>~ Wait {expert.wait}</Text>
     </View>
   </View>
-);
+  );
+};
 
 const styles = StyleSheet.create({
   card: {
@@ -46,12 +56,12 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: '#fff',
   },
-  imgWrap: { position: 'relative' },
-  img: { width: 72, height: 72, borderRadius: 8 },
+  imgWrap: { position: 'relative', width: 72, height: 100 },
+  img: { width: 72, height: 90, borderRadius: 8 },
   onlineDot: {
     position: 'absolute',
-    bottom: 2,
-    left: 2,
+    bottom: 6,
+    left: 3,
     width: 12,
     height: 12,
     borderRadius: 6,
@@ -79,9 +89,10 @@ const styles = StyleSheet.create({
   btn: {
     borderWidth: 1,
     borderRadius: 8,
-    paddingHorizontal: 12,
     paddingVertical: 6,
     marginTop: 6,
+    width: 90,
+    alignItems: 'center',
   },
   bookBtn: { borderColor: colors.primary },
   bookText: { color: colors.primary, fontSize: 12, fontWeight: '600' },

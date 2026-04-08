@@ -1,0 +1,79 @@
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { colors } from '../../theme/colors';
+
+const DURATIONS = [
+  { mins: 20, price: 551, original: 580, off: 5 },
+  { mins: 30, price: 800, original: 870, off: 8 },
+  { mins: 45, price: 1148, original: 1305, off: 12 },
+  { mins: 60, price: 1462, original: 1740, off: 16 },
+  { mins: 90, price: 2036, original: 2610, off: 22 },
+];
+
+const SessionDuration = ({ value, onChange }) => (
+  <>
+    <Text style={styles.heading}>Session duration</Text>
+    <View style={styles.wrap}>
+      {DURATIONS.map((d) => {
+        const active = value === d.mins;
+        return (
+          <TouchableOpacity
+            key={d.mins}
+            style={[styles.box, active && styles.boxActive]}
+            onPress={() => onChange(d.mins)}
+          >
+            <Text style={styles.title}>{d.mins} Mins @₹{d.price}</Text>
+            <View style={styles.row}>
+              <Text style={styles.original}>₹{d.original}</Text>
+              <View style={styles.offBadge}>
+                <Text style={styles.offText}>{d.off}% off</Text>
+              </View>
+            </View>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  </>
+);
+
+const styles = StyleSheet.create({
+  heading: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: colors.text,
+    marginHorizontal: 16,
+    marginTop: 24,
+  },
+  wrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+    marginHorizontal: 16,
+    marginTop: 12,
+  },
+  box: {
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 8,
+    backgroundColor: '#F3F4F6',
+    width: '31%',
+    alignItems: 'center',
+  },
+  boxActive: { borderColor: colors.primary, backgroundColor: '#EAF4FB' },
+  title: { fontSize: 13, color: colors.text, fontWeight: '600', textAlign: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', marginTop: 4, gap: 6 },
+  original: { fontSize: 11, color: colors.subText, textDecorationLine: 'line-through' },
+  offBadge: {
+    backgroundColor: '#DCFCE7',
+    borderWidth: 1,
+    borderColor: '#22C55E',
+    borderRadius: 10,
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+  },
+  offText: { fontSize: 10, color: '#16A34A', fontWeight: '600' },
+});
+
+export default SessionDuration;

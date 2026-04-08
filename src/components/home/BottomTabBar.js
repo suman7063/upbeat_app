@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
   },
   tab: { flex: 1, alignItems: 'center' },
   label: { fontSize: 11, color: colors.subText, marginTop: 2 },
-  consultWrap: { flex: 1, alignItems: 'center', marginTop: -28 },
+  consultWrap: { flex: 1, alignItems: 'center', marginTop: -32 },
   consultFab: {
     width: 56,
     height: 56,
@@ -87,7 +87,6 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: '#fff',
     shadowColor: '#000',
-    shadowOpacity: 0.2,
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 2 },
   },
