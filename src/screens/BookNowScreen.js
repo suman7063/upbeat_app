@@ -24,8 +24,7 @@ const PRICES = {
   90: 2036,
 };
 
-const BookNowScreen = ({ route, navigation }) => {
-  const { expert, mode = 'book' } = route.params;
+const BookNowScreen = ({ expert, mode = 'book', onClose, onSelectSlots, onPay }) => {
   const isCallMode = mode === 'call';
   const [type, setType] = useState(isCallMode ? 'call' : null);
   const [duration, setDuration] = useState(isCallMode ? 20 : null);
@@ -43,25 +42,22 @@ const BookNowScreen = ({ route, navigation }) => {
       return;
     }
     if (isCallMode) {
-      navigation.replace('PaymentSuccess', {
-        expert,
-        amount: PRICES[duration],
-      });
+      onPay(PRICES[duration]);
     } else {
-      navigation.navigate('SlotSelection', { expert, amount: PRICES[duration] });
+      onSelectSlots(PRICES[duration]);
     }
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    <SafeAreaView style={styles.container} edges={[]}>
       <View style={styles.header}>
         <Text style={styles.title}>Confirm consultation details</Text>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
+        <TouchableOpacity onPress={onClose}>
           <Ionicons name="close" size={26} color={colors.text} />
         </TouchableOpacity>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 8 }}>
+      <ScrollView showsVerticalScrollIndicator={false} style={{ flexShrink: 1 }} contentContainerStyle={{ paddingBottom: 8 }}>
         <ExpertSummary expert={expert} />
         <SessionType value={type} onChange={setType} />
         <SessionDuration value={duration} onChange={setDuration} />
@@ -77,17 +73,17 @@ const BookNowScreen = ({ route, navigation }) => {
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
+  container: { backgroundColor: '#fff' },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingTop: 32,
+    paddingTop: 16,
     paddingBottom: 8,
   },
   title: { fontSize: 20, fontFamily: 'Inter_500Medium', color: '#394347', letterSpacing: 0, flex: 1 },
-  footer: { paddingHorizontal: 16, paddingTop: 32, paddingBottom: 0, backgroundColor: '#fff' },
+  footer: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 24, backgroundColor: '#fff' },
 });
 
 export default BookNowScreen;

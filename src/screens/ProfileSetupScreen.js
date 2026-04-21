@@ -79,6 +79,7 @@ const ProfileSetupScreen = ({ route, navigation }) => {
           placeholder="Enter your name"
           placeholderTextColor="#9CA3AF"
           editable={!anonymous}
+          autoFocus
         />
 
         <TouchableOpacity

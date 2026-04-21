@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Modal,
+  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -31,8 +32,7 @@ const getDates = () => {
   return dates;
 };
 
-const SlotScreen = ({ route, navigation }) => {
-  const { expert, amount } = route.params;
+const SlotScreen = ({ expert, amount, onClose, onPay }) => {
   const dates = getDates();
 
   const [selectedDate, setSelectedDate] = useState(dates[0]);
@@ -53,11 +53,11 @@ const SlotScreen = ({ route, navigation }) => {
     a.getFullYear() === b.getFullYear();
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    <SafeAreaView style={styles.container} edges={[]}>
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.title}>Select from available slots</Text>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
+        <TouchableOpacity onPress={onClose}>
           <Ionicons name="close" size={26} color={colors.text} />
         </TouchableOpacity>
       </View>
@@ -123,7 +123,7 @@ const SlotScreen = ({ route, navigation }) => {
             </Text>
             <TouchableOpacity
               style={styles.doneBtn}
-              onPress={() => navigation.popToTop()}
+              onPress={onPay}
             >
               <Text style={styles.doneBtnText}>Done</Text>
             </TouchableOpacity>
@@ -185,7 +185,6 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     paddingHorizontal: 16,
     gap: 10,
-    height: 250,
   },
   timeChip: {
     paddingVertical: 10,
@@ -202,7 +201,7 @@ const styles = StyleSheet.create({
   timeText: { fontSize: 14, color: colors.text },
   timeTextActive: { color: colors.primary, fontFamily: 'Inter_600SemiBold' },
 
-  footer: { paddingHorizontal: 16, paddingTop: 24, paddingBottom: 0, backgroundColor: '#fff' },
+  footer: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 24, backgroundColor: '#fff' },
 
   overlay: {
     flex: 1,

@@ -1,12 +1,15 @@
-import React from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { Modal, View, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
 import ConsultHeader from '../components/consult/ConsultHeader';
 import SearchBar from '../components/home/SearchBar';
 import SuggestCard from '../components/consult/SuggestCard';
 import CategoryChips from '../components/consult/CategoryChips';
 import ExpertListItem from '../components/consult/ExpertListItem';
 import BottomTabBar from '../components/home/BottomTabBar';
+import BookNowScreen from './BookNowScreen';
+import SlotScreen from './SlotScreen';
 
 const EXPERTS = [
   {
@@ -51,6 +54,13 @@ const EXPERTS = [
 ];
 
 const ConsultScreen = () => {
+  const navigation = useNavigation();
+  const [bookingExpert, setBookingExpert] = useState(null);
+  const [bookingMode, setBookingMode] = useState('book');
+  const [showBooking, setShowBooking] = useState(false);
+  const [showSlot, setShowSlot] = useState(false);
+  const [slotAmount, setSlotAmount] = useState(null);
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ConsultHeader />
@@ -63,17 +73,84 @@ const ConsultScreen = () => {
         <SuggestCard />
         <CategoryChips />
         {EXPERTS.map((e) => (
-          <ExpertListItem key={e.id} expert={e} />
+          <ExpertListItem
+            key={e.id}
+            expert={e}
+            onBookSlot={(expert) => {
+              setBookingExpert(expert);
+              setBookingMode('book');
+              setShowBooking(true);
+            }}
+            onCallNow={(expert) => {
+              setBookingExpert(expert);
+              setBookingMode('call');
+              setShowBooking(true);
+            }}
+          />
         ))}
       </ScrollView>
 
       <BottomTabBar active="CONSULT" />
+
+      <Modal visible={showBooking} animationType="slide" transparent>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalSheet}>
+            {bookingExpert && (
+              <BookNowScreen
+                expert={bookingExpert}
+                mode={bookingMode}
+                onClose={() => setShowBooking(false)}
+                onSelectSlots={(amount) => {
+                  setSlotAmount(amount);
+                  setShowBooking(false);
+                  setShowSlot(true);
+                }}
+                onPay={(amount) => {
+                  setShowBooking(false);
+                  navigation.navigate('PaymentSuccess', { expert: bookingExpert, amount });
+                }}
+              />
+            )}
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={showSlot} animationType="slide" transparent>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalSheet}>
+            {bookingExpert && (
+              <SlotScreen
+                expert={bookingExpert}
+                amount={slotAmount}
+                onClose={() => setShowSlot(false)}
+                onPay={() => {
+                  setShowSlot(false);
+                  setBookingExpert(null);
+                  navigation.reset({ index: 0, routes: [{ name: 'Home' }] });
+                }}
+              />
+            )}
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
+  modalOverlay: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0,0,0,0.4)',
+  },
+  modalSheet: {
+    maxHeight: '90%',
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    overflow: 'hidden',
+  },
 });
 
 export default ConsultScreen;

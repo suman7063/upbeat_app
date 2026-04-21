@@ -65,7 +65,8 @@ const PaymentSuccessScreen = ({ route, navigation }) => {
         <Text style={styles.rescheduleSub}>
           You can schedule your call up to 5 days in advance
         </Text>
-        <TouchableOpacity onPress={() => navigation.popToTop()}>
+        <TouchableOpacity onPress={() => navigation.navigate('Call', { expert, amount })}>
+
           <Text style={styles.holdLink}>Hold & schedule call</Text>
         </TouchableOpacity>
       </View>

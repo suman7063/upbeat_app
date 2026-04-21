@@ -1,10 +1,8 @@
 import React from 'react';
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
 
-const ExpertListItem = ({ expert }) => {
-  const navigation = useNavigation();
+const ExpertListItem = ({ expert, onBookSlot, onCallNow }) => {
   return (
   <View style={styles.card}>
     <View style={styles.imgWrap}>
@@ -38,13 +36,13 @@ const ExpertListItem = ({ expert }) => {
       <Text style={styles.price}>@{expert.price}/min</Text>
       <TouchableOpacity
         style={[styles.btn, styles.bookBtn]}
-        onPress={() => navigation.navigate('BookNow', { expert, mode: 'book' })}
+        onPress={() => onBookSlot(expert)}
       >
         <Text style={styles.bookText}>Book slot</Text>
       </TouchableOpacity>
       <TouchableOpacity
         style={[styles.btn, styles.callBtn]}
-        onPress={() => navigation.navigate('BookNow', { expert, mode: 'call' })}
+        onPress={() => onCallNow(expert)}
       >
         <Text style={styles.callText}>Call now</Text>
       </TouchableOpacity>
