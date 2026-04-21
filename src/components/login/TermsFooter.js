@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
     lineHeight: 20,
   },
-  link: { color: colors.primary, fontWeight: '600' },
+  link: { color: colors.primary, fontFamily: 'Inter_600SemiBold' },
 });
 
 export default TermsFooter;

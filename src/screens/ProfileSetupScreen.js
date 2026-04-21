@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import PrimaryButton from '../components/PrimaryButton';
 import Logo from '../components/Logo';
 import { colors } from '../theme/colors';
+import { typography } from '../theme/typography';
 
 const GENDERS = ['Male', 'Female', 'Other'];
 
@@ -94,7 +95,7 @@ const ProfileSetupScreen = ({ route, navigation }) => {
         {/* DOB */}
         <Text style={styles.label}>Date of Birth</Text>
         <TextInput
-          style={styles.input}
+          style={[styles.input, {marginBottom: 24}]}
           value={dob}
           onChangeText={handleDobChange}
           placeholder="dd/mm/yyyy"
@@ -148,29 +149,16 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff', paddingHorizontal: 24 },
   content: { flex: 1, paddingTop: 20 },
   title: {
-    fontSize: 26,
-    fontWeight: '800',
-    textAlign: 'center',
-    color: colors.text,
+    ...typography.screenTitle
   },
   subtitle: {
-    fontSize: 16,
-    textAlign: 'center',
-    color: colors.subText,
-    marginBottom: 28,
+   ...typography.screenSubtitle,
+   marginBottom: 24,
   },
-  label: { fontSize: 15, color: colors.text, marginBottom: 8, marginTop: 16 },
-  input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    fontSize: 16,
-    color: colors.text,
-  },
+  label: { ...typography.label },
+  input: { ...typography.inputField ,flex: 0},
   inputDisabled: { backgroundColor: colors.inputBg, color: colors.subText },
-  checkRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
+  checkRow: { flexDirection: 'row', alignItems: 'center', marginTop: 8, marginBottom: 24},
   checkbox: {
     width: 22,
     height: 22,
@@ -184,9 +172,9 @@ const styles = StyleSheet.create({
   checkboxChecked: {
     backgroundColor: colors.text,
   },
-  checkMark: { color: '#fff', fontSize: 14, fontWeight: '700' },
-  checkLabel: { fontSize: 15, color: colors.subText },
-  genderRow: { flexDirection: 'row', gap: 12 },
+  checkMark: { color: '#fff', fontSize: 14, fontFamily: 'Inter_700Bold' },
+  checkLabel: { fontSize: 14, color: colors.subText },
+  genderRow: { flexDirection: 'row', gap: 12,},
   genderBtn: {
     flex: 1,
     borderWidth: 1,
@@ -200,7 +188,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#EAF4FB',
   },
   genderText: { fontSize: 15, color: colors.subText },
-  genderTextActive: { color: colors.primary, fontWeight: '600' },
+  genderTextActive: { color: colors.primary, fontFamily: 'Inter_600SemiBold' },
   footer: { paddingBottom: 16 },
   note: {
     textAlign: 'center',

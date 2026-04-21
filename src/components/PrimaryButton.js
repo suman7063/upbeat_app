@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   disabled: { opacity: 0.6 },
-  text: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  text: { color: '#fff', fontSize: 16, fontFamily: 'Inter_600SemiBold' },
 });
 
 export default PrimaryButton;

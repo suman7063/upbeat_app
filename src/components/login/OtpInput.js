@@ -1,6 +1,7 @@
 import React, { forwardRef } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 import { colors } from '../../theme/colors';
+import { typography } from '../../theme/typography';
 
 const OtpInput = forwardRef(({ value, onChange, mobile, timer, onResend }, ref) => (
   <>
@@ -27,20 +28,16 @@ const OtpInput = forwardRef(({ value, onChange, mobile, timer, onResend }, ref) 
 ));
 
 const styles = StyleSheet.create({
-  label: { fontSize: 15, color: colors.text, marginBottom: 8, marginTop: 20 },
+  label: { ...typography.label},
   input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 8,
-    paddingVertical: 14,
-    fontSize: 20,
+    ...typography.inputField,
+    flex: 0,
     textAlign: 'center',
     letterSpacing: 12,
-    color: colors.text,
   },
   row: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 },
   info: { fontSize: 13, color: colors.subText },
-  resend: { color: colors.primary, fontWeight: '600' },
+  resend: { color: colors.primary, fontFamily: 'Inter_600SemiBold' },
 });
 
 export default OtpInput;

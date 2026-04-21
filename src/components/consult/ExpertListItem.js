@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     borderColor: '#fff',
   },
   middle: { flex: 1, marginLeft: 12 },
-  name: { fontSize: 16, fontWeight: '700', color: colors.text },
+  name: { fontSize: 16, fontFamily: 'Inter_700Bold', color: colors.text },
   tag: {
     alignSelf: 'flex-start',
     borderWidth: 1,
@@ -95,9 +95,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   bookBtn: { borderColor: colors.primary },
-  bookText: { color: colors.primary, fontSize: 12, fontWeight: '600' },
+  bookText: { color: colors.primary, fontSize: 12, fontFamily: 'Inter_600SemiBold' },
   callBtn: { borderColor: '#F59E0B' },
-  callText: { color: '#F59E0B', fontSize: 12, fontWeight: '600' },
+  callText: { color: '#F59E0B', fontSize: 12, fontFamily: 'Inter_600SemiBold' },
   wait: { fontSize: 10, color: colors.subText, marginTop: 4 },
 });
 

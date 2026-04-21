@@ -2,6 +2,7 @@ import React from 'react';
 import { View, TextInput, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme/colors';
+import { typography } from '../../theme/typography';
 
 const SearchBar = ({ placeholder = "Tell us what's bothering you?" }) => (
   <View style={styles.box}>

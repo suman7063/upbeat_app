@@ -39,7 +39,7 @@ const SessionDuration = ({ value, onChange }) => (
 const styles = StyleSheet.create({
   heading: {
     fontSize: 17,
-    fontWeight: '700',
+    fontFamily: 'Inter_700Bold',
     color: colors.text,
     marginHorizontal: 16,
     marginTop: 24,
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   boxActive: { borderColor: colors.primary, backgroundColor: '#EAF4FB' },
-  title: { fontSize: 13, color: colors.text, fontWeight: '600', textAlign: 'center' },
+  title: { fontSize: 13, color: colors.text, fontFamily: 'Inter_600SemiBold', textAlign: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', marginTop: 4, gap: 6 },
   original: { fontSize: 11, color: colors.subText, textDecorationLine: 'line-through' },
   offBadge: {
@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 1,
   },
-  offText: { fontSize: 10, color: '#16A34A', fontWeight: '600' },
+  offText: { fontSize: 10, color: '#16A34A', fontFamily: 'Inter_600SemiBold' },
 });
 
 export default SessionDuration;

@@ -7,7 +7,9 @@ import MoodChips from '../components/home/MoodChips';
 import BotherCard from '../components/home/BotherCard';
 import TrendingExperts from '../components/home/TrendingExperts';
 import BottomTabBar from '../components/home/BottomTabBar';
+import SolutionBanner from '../components/consult/SolutionBanner';
 import { colors } from '../theme/colors';
+import { typography } from '../theme/typography';
 
 const HomeScreen = ({ route }) => {
   const { name = 'Maya' } = route?.params || {};
@@ -24,10 +26,15 @@ const HomeScreen = ({ route }) => {
         <Text style={styles.welcome}>
           Welcome back, <Text style={styles.welcomeBold}>{name}</Text> !
         </Text>
-        <Text style={styles.feelText}>How are you feeling ?</Text>
-
-        <MoodChips />
         <BotherCard />
+        <SolutionBanner />
+        <Text style={styles.feelText}>How are you feeling ?</Text>
+        
+        <MoodChips />
+
+        
+
+        
         <TrendingExperts />
       </ScrollView>
 
@@ -38,9 +45,9 @@ const HomeScreen = ({ route }) => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
-  welcome: { fontSize: 22, marginHorizontal: 16, marginTop: 18, color: colors.text },
-  welcomeBold: { fontWeight: '800' },
-  feelText: { fontSize: 16, marginHorizontal: 16, marginTop: 4, color: colors.text },
+  welcome: { fontSize: 20, fontFamily: typography.label.fontFamily, marginHorizontal: 16, marginTop: 18, color: colors.text },
+  welcomeBold: { fontFamily: 'Inter_700Bold' },
+  feelText: { fontSize: 16, fontFamily: 'Inter_500Medium', marginHorizontal: 16, marginTop: 24, color: '#394347', letterSpacing: 0 },
 });
 
 export default HomeScreen;

@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme/colors';
+import { typography } from '../../theme/typography';
 
 const HomeHeader = () => (
   <View style={styles.header}>
@@ -33,7 +34,7 @@ const styles = StyleSheet.create({
   },
   left: { flexDirection: 'row', alignItems: 'center' },
   logo: { width: 36, height: 36, marginRight: 6 },
-  brand: { fontSize: 22, fontWeight: '800', color: colors.text },
+  brand: { fontSize: typography.screenTitle.fontSize, fontFamily: typography.screenTitle.fontFamily, color: colors.text },
   icons: { flexDirection: 'row', alignItems: 'center' },
   bellWrap: { position: 'relative' },
   dot: {

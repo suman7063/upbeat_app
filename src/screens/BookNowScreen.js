@@ -39,7 +39,7 @@ const BookNowScreen = ({ route, navigation }) => {
 
   const handleSelectSlots = () => {
     if (!type || !duration) {
-      Alert.alert('Please select session type and duration');
+      Alert.alert('Incomplete', 'Please select session type and duration');
       return;
     }
     if (isCallMode) {
@@ -48,7 +48,7 @@ const BookNowScreen = ({ route, navigation }) => {
         amount: PRICES[duration],
       });
     } else {
-      Alert.alert('Coming soon', 'Slot selection screen will open next');
+      navigation.navigate('SlotSelection', { expert, amount: PRICES[duration] });
     }
   };
 
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     paddingBottom: 8,
   },
-  title: { fontSize: 18, fontWeight: '800', color: colors.text, flex: 1 },
+  title: { fontSize: 18, fontFamily: 'Inter_800ExtraBold', color: colors.text, flex: 1 },
   footer: { paddingHorizontal: 16, paddingBottom: 8 },
 });
 

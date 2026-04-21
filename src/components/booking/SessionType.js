@@ -32,7 +32,7 @@ const SessionType = ({ value, onChange }) => (
 const styles = StyleSheet.create({
   heading: {
     fontSize: 17,
-    fontWeight: '700',
+    fontFamily: 'Inter_700Bold',
     color: colors.text,
     marginHorizontal: 16,
     marginTop: 24,

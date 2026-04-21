@@ -41,8 +41,8 @@ const styles = StyleSheet.create({
     marginTop: 24,
     marginBottom: 12,
   },
-  title: { fontSize: 16, fontWeight: '700', color: colors.text },
-  viewAll: { color: colors.primary, textDecorationLine: 'underline', fontSize: 14 },
+  title: { fontSize: 16, fontFamily: 'Inter_500Medium', color: '#394347', letterSpacing: 0 },
+  viewAll: { color: colors.primary, fontSize: 14, fontFamily: 'Inter_400Regular', textDecorationLine: 'underline', letterSpacing: 0 },
 });
 
 export default TrendingExperts;

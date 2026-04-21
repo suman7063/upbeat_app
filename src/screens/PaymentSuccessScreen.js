@@ -49,8 +49,8 @@ const PaymentSuccessScreen = ({ route, navigation }) => {
         </View>
         <Text style={styles.initText}>
           Initiating your call with{' '}
-          <Text style={{ fontWeight: '700' }}>{expert.name}</Text> in{' '}
-          <Text style={{ fontWeight: '700' }}>~{countdown} sec</Text>
+          <Text style={{ fontFamily: 'Inter_700Bold' }}>{expert.name}</Text> in{' '}
+          <Text style={{ fontFamily: 'Inter_700Bold' }}>~{countdown} sec</Text>
         </Text>
       </View>
 
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   },
   successText: {
     fontSize: 18,
-    fontWeight: '600',
+    fontFamily: 'Inter_600SemiBold',
     color: colors.text,
     marginTop: 18,
   },
@@ -130,12 +130,12 @@ const styles = StyleSheet.create({
   },
   rescheduleBox: { alignItems: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  rescheduleTitle: { fontSize: 15, fontWeight: '700', color: colors.text },
+  rescheduleTitle: { fontSize: 15, fontFamily: 'Inter_700Bold', color: colors.text },
   rescheduleSub: { fontSize: 13, color: colors.subText, marginTop: 6 },
   holdLink: {
     fontSize: 15,
     color: colors.primary,
-    fontWeight: '600',
+    fontFamily: 'Inter_600SemiBold',
     marginTop: 12,
   },
 });

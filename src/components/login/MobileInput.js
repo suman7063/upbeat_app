@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
 import { colors } from '../../theme/colors';
+import { typography } from '../../theme/typography';
 
 const MobileInput = ({ value, onChange, editable = true }) => (
   <>
@@ -24,7 +25,7 @@ const MobileInput = ({ value, onChange, editable = true }) => (
 );
 
 const styles = StyleSheet.create({
-  label: { fontSize: 15, color: colors.text, marginBottom: 8 },
+  label: { ...typography.label },
   row: { flexDirection: 'row', gap: 10 },
   codeBox: {
     backgroundColor: colors.inputBg,
@@ -35,16 +36,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   codeText: { fontSize: 16, color: colors.text },
-  input: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    fontSize: 16,
-    color: colors.text,
-  },
+  input: { ...typography.inputField },
 });
 
 export default MobileInput;

@@ -8,7 +8,7 @@ const SuggestCard = () => (
     <Text style={styles.sub}>Let's help you on expert selection</Text>
     <View style={styles.row}>
       <Text style={styles.stat}>
-        <Text style={{ fontWeight: '700' }}>500+</Text> people found this helpful
+        <Text style={{ fontFamily: 'Inter_700Bold' }}>500+</Text> people found this helpful
       </Text>
       <TouchableOpacity style={styles.btn}>
         <Text style={styles.btnText}>Suggest me expert</Text>
@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: '#E8F1FB',
   },
-  title: { fontSize: 18, fontWeight: '800', color: colors.text },
+  title: { fontSize: 18, fontFamily: 'Inter_800ExtraBold', color: colors.text },
   sub: { fontSize: 14, color: colors.subText, marginTop: 4 },
   row: {
     flexDirection: 'row',
@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     backgroundColor: '#fff',
   },
-  btnText: { color: colors.primary, fontWeight: '600', fontSize: 13 },
+  btnText: { color: colors.primary, fontFamily: 'Inter_600SemiBold', fontSize: 13 },
 });
 
 export default SuggestCard;

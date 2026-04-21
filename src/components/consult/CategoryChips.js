@@ -34,7 +34,7 @@ const CategoryChips = () => {
 const styles = StyleSheet.create({
   heading: {
     fontSize: 17,
-    fontWeight: '700',
+    fontFamily: 'Inter_700Bold',
     color: colors.text,
     marginHorizontal: 16,
     marginTop: 20,
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
   },
   chipActive: { borderColor: colors.primary, backgroundColor: '#EAF4FB' },
   text: { fontSize: 13, color: colors.subText },
-  textActive: { color: colors.primary, fontWeight: '600' },
+  textActive: { color: colors.primary, fontFamily: 'Inter_600SemiBold' },
 });
 
 export default CategoryChips;

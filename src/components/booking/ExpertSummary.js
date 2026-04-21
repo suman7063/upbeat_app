@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     borderColor: '#fff',
   },
   info: { flex: 1, marginLeft: 12 },
-  name: { fontSize: 16, fontWeight: '700', color: colors.text },
+  name: { fontSize: 16, fontFamily: 'Inter_700Bold', color: colors.text },
   tag: {
     alignSelf: 'flex-start',
     backgroundColor: colors.inputBg,
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   rating: { fontSize: 12, color: colors.subText },
-  price: { fontSize: 13, color: colors.text, fontWeight: '600' },
+  price: { fontSize: 13, color: colors.text, fontFamily: 'Inter_600SemiBold' },
 });
 
 export default ExpertSummary;

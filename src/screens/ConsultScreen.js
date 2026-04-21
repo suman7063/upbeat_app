@@ -5,7 +5,6 @@ import ConsultHeader from '../components/consult/ConsultHeader';
 import SearchBar from '../components/home/SearchBar';
 import SuggestCard from '../components/consult/SuggestCard';
 import CategoryChips from '../components/consult/CategoryChips';
-import SolutionBanner from '../components/consult/SolutionBanner';
 import ExpertListItem from '../components/consult/ExpertListItem';
 import BottomTabBar from '../components/home/BottomTabBar';
 
@@ -63,7 +62,6 @@ const ConsultScreen = () => {
       >
         <SuggestCard />
         <CategoryChips />
-        <SolutionBanner />
         {EXPERTS.map((e) => (
           <ExpertListItem key={e.id} expert={e} />
         ))}

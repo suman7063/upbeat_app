@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
   },
   left: { flexDirection: 'row', alignItems: 'center' },
   logo: { width: 36, height: 36, marginRight: 8 },
-  title: { fontSize: 20, fontWeight: '800', color: colors.text },
+  title: { fontSize: 20, fontFamily: 'Inter_800ExtraBold', color: colors.text },
 });
 
 export default ConsultHeader;

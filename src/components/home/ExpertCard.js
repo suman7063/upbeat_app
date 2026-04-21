@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   img: { width: 70, height: 70, borderRadius: 35, marginBottom: 8 },
-  name: { fontSize: 16, fontWeight: '700', color: colors.text },
+  name: { fontSize: 16, fontFamily: 'Inter_700Bold', color: colors.text },
   tag: {
     borderWidth: 1,
     borderColor: colors.border,
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     marginTop: 8,
   },
-  btnText: { color: colors.primary, fontSize: 12, fontWeight: '600' },
+  btnText: { color: colors.primary, fontSize: 12, fontFamily: 'Inter_600SemiBold' },
 });
 
 export default ExpertCard;
