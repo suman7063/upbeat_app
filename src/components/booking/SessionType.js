@@ -37,19 +37,27 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginTop: 24,
   },
-  row: { flexDirection: 'row', gap: 12, marginHorizontal: 16, marginTop: 12 },
+  row: {
+    flexDirection: 'row',
+    gap: 12,
+    marginHorizontal: 16,
+    marginTop: 12,
+    backgroundColor: '#E4F5FF',
+    borderRadius: 16,
+    padding: 8,
+  },
   btn: {
-    width: 80,
+    flex: 1,
     height: 80,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: 'transparent',
     borderRadius: 10,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnActive: { borderColor: colors.primary, backgroundColor: '#EAF4FB' },
-  label: { fontSize: 13, color: colors.text, marginTop: 4 },
+  btnActive: { borderColor: colors.primary, backgroundColor: '#fff' },
+  label: { fontSize: 13, color: colors.text, marginTop: 4, fontFamily: 'Inter_400Regular' },
 });
 
 export default SessionType;

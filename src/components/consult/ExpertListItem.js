@@ -2,7 +2,6 @@ import React from 'react';
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import { colors } from '../../theme/colors';
 
 const ExpertListItem = ({ expert }) => {
   const navigation = useNavigation();
@@ -18,11 +17,21 @@ const ExpertListItem = ({ expert }) => {
       <View style={styles.tag}>
         <Text style={styles.tagText}>{expert.tag}</Text>
       </View>
-      <Text style={styles.lang}>{expert.languages}</Text>
+      <View style={styles.langRow}>
+        {expert.languages.split('|').map((lang, i, arr) => (
+          <React.Fragment key={i}>
+            <Text style={styles.lang}>{lang.trim()}</Text>
+            {i < arr.length - 1 && <View style={styles.divider} />}
+          </React.Fragment>
+        ))}
+      </View>
       <Text style={styles.exp}>Experience: {expert.exp}</Text>
-      <Text style={styles.rating}>
-        <Ionicons name="star" size={12} color={colors.primary} /> {expert.rating} | {expert.reviews} reviews
-      </Text>
+      <View style={styles.ratingRow}>
+        <Ionicons name="star" size={10} color="#8AD4F3" />
+        <Text style={styles.rating}> {expert.rating}</Text>
+        <View style={styles.divider} />
+        <Text style={styles.rating}>{expert.reviews} reviews</Text>
+      </View>
     </View>
 
     <View style={styles.right}>
@@ -49,12 +58,17 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     marginHorizontal: 16,
-    marginTop: 14,
+    marginTop: 16,
     padding: 12,
     borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 12,
-    backgroundColor: '#fff',
+    borderColor: '#EAECF0',
+    borderRadius: 8,
+    backgroundColor: '#FFFFFF',
+    shadowColor: '#00A1E5',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 2,
   },
   imgWrap: { position: 'relative', width: 72, height: 100 },
   img: { width: 72, height: 90, borderRadius: 8 },
@@ -70,35 +84,45 @@ const styles = StyleSheet.create({
     borderColor: '#fff',
   },
   middle: { flex: 1, marginLeft: 12 },
-  name: { fontSize: 16, fontFamily: 'Inter_700Bold', color: colors.text },
+  name: { fontSize: 14, fontFamily: 'Inter_500Medium', color: '#394347', letterSpacing: 0 },
   tag: {
     alignSelf: 'flex-start',
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 6,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
+    borderRadius: 4,
+    paddingTop: 4,
+    paddingBottom: 4,
+    paddingLeft: 8,
+    paddingRight: 8,
     marginTop: 4,
+    backgroundColor: '#F2F4F7',
+    gap: 10,
+    marginBottom:8
   },
-  tagText: { fontSize: 11, color: colors.subText },
-  lang: { fontSize: 12, color: colors.subText, marginTop: 4 },
-  exp: { fontSize: 12, color: colors.subText, marginTop: 2 },
-  rating: { fontSize: 12, color: colors.subText, marginTop: 2 },
+  tagText: { fontSize: 11, fontFamily: 'Inter_400Regular', color: '#394347', letterSpacing: 0 },
+  langRow: { flexDirection: 'row', alignItems: 'center', marginTop: 4, gap: 4 },
+  lang: { fontSize: 11, fontFamily: 'Inter_400Regular', color: '#394347', letterSpacing: 0 },
+  exp: { fontSize: 11, fontFamily: 'Inter_400Regular', color: '#667C85', letterSpacing: 0, marginTop: 2 },
+  ratingRow: { flexDirection: 'row', alignItems: 'center', marginTop: 2, gap: 4 },
+  rating: { fontSize: 12, fontFamily: 'Inter_400Regular', color: '#667C85', letterSpacing: 0 },
+  divider: { width: 1, height: 10, backgroundColor: '#667C85' },
   right: { alignItems: 'center', justifyContent: 'flex-start' },
-  price: { fontSize: 13, color: colors.subText, marginBottom: 6 },
+  price: { fontSize: 12, fontFamily: 'Inter_400Regular', color: '#394347', letterSpacing: 0, marginBottom: 6 },
   btn: {
     borderWidth: 1,
     borderRadius: 8,
-    paddingVertical: 6,
+    paddingTop: 6,
+    paddingBottom: 6,
+    paddingLeft: 12,
+    paddingRight: 12,
     marginTop: 6,
-    width: 90,
     alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    gap: 10,
   },
-  bookBtn: { borderColor: colors.primary },
-  bookText: { color: colors.primary, fontSize: 12, fontFamily: 'Inter_600SemiBold' },
-  callBtn: { borderColor: '#F59E0B' },
-  callText: { color: '#F59E0B', fontSize: 12, fontFamily: 'Inter_600SemiBold' },
-  wait: { fontSize: 10, color: colors.subText, marginTop: 4 },
+  bookBtn: { borderColor: '#00A1E5' },
+  bookText: { color: '#00A1E5', fontSize: 12, fontFamily: 'Inter_400Regular', letterSpacing: 0 },
+  callBtn: { borderColor: '#FF9500' },
+  callText: { color: '#FF9500', fontSize: 12, fontFamily: 'Inter_400Regular' },
+  wait: { fontSize: 8, fontFamily: 'Inter_400Regular', color: '#FF9500', letterSpacing: 0, marginTop: 4 },
 });
 
 export default ExpertListItem;
