@@ -53,20 +53,21 @@ const BookNowScreen = ({ route, navigation }) => {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
-        <Text style={styles.title}>Enter consultation details</Text>
+        <Text style={styles.title}>Confirm consultation details</Text>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Ionicons name="close" size={26} color={colors.text} />
         </TouchableOpacity>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 20 }}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 8 }}>
         <ExpertSummary expert={expert} />
         <SessionType value={type} onChange={setType} />
         <SessionDuration value={duration} onChange={setDuration} />
-        <TrustBar />
       </ScrollView>
+
+      <TrustBar />
 
       <View style={styles.footer}>
         <PrimaryButton title={buttonTitle()} onPress={handleSelectSlots} />
@@ -82,11 +83,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingTop: 20,
+    paddingTop: 32,
     paddingBottom: 8,
   },
-  title: { fontSize: 18, fontFamily: 'Inter_800ExtraBold', color: colors.text, flex: 1 },
-  footer: { paddingHorizontal: 16, paddingBottom: 8 },
+  title: { fontSize: 20, fontFamily: 'Inter_500Medium', color: '#394347', letterSpacing: 0, flex: 1 },
+  footer: { paddingHorizontal: 16, paddingTop: 32, paddingBottom: 0, backgroundColor: '#fff' },
 });
 
 export default BookNowScreen;

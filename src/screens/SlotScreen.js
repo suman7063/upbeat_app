@@ -2,10 +2,9 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  ScrollView,
   TouchableOpacity,
   StyleSheet,
-  Alert,
+  Modal,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -38,13 +37,14 @@ const SlotScreen = ({ route, navigation }) => {
 
   const [selectedDate, setSelectedDate] = useState(dates[0]);
   const [selectedTime, setSelectedTime] = useState(null);
+  const [showSuccess, setShowSuccess] = useState(false);
 
   const handlePay = () => {
     if (!selectedTime) {
       Alert.alert('Select a time slot', 'Please choose a time to continue');
       return;
     }
-    navigation.replace('PaymentSuccess', { expert, amount });
+    setShowSuccess(true);
   };
 
   const isSameDay = (a, b) =>
@@ -53,7 +53,7 @@ const SlotScreen = ({ route, navigation }) => {
     a.getFullYear() === b.getFullYear();
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.title}>Select from available slots</Text>
@@ -62,7 +62,7 @@ const SlotScreen = ({ route, navigation }) => {
         </TouchableOpacity>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 20 }}>
+      <View>
 
         {/* Date */}
         <Text style={styles.sectionLabel}>Date</Text>
@@ -103,18 +103,39 @@ const SlotScreen = ({ route, navigation }) => {
           })}
         </View>
 
-        <TrustBar />
-      </ScrollView>
+      </View>
+
+      <TrustBar />
 
       <View style={styles.footer}>
         <PrimaryButton title={`Pay ${amount} to book slot`} onPress={handlePay} />
       </View>
+
+      <Modal visible={showSuccess} transparent animationType="slide">
+        <View style={styles.overlay}>
+          <View style={styles.successSheet}>
+            <View style={styles.checkCircle}>
+              <Ionicons name="checkmark" size={36} color="#fff" />
+            </View>
+            <Text style={styles.successTitle}>Slot booked successfully!</Text>
+            <Text style={styles.successSub}>
+              {expert.name} · {selectedTime}
+            </Text>
+            <TouchableOpacity
+              style={styles.doneBtn}
+              onPress={() => navigation.popToTop()}
+            >
+              <Text style={styles.doneBtnText}>Done</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
+  container: { backgroundColor: '#fff' },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -129,8 +150,8 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter_700Bold',
     color: colors.text,
     marginHorizontal: 16,
-    marginTop: 24,
-    marginBottom: 12,
+    marginTop: 16,
+    marginBottom: 10,
   },
 
   // Date grid
@@ -164,6 +185,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     paddingHorizontal: 16,
     gap: 10,
+    height: 250,
   },
   timeChip: {
     paddingVertical: 10,
@@ -180,7 +202,57 @@ const styles = StyleSheet.create({
   timeText: { fontSize: 14, color: colors.text },
   timeTextActive: { color: colors.primary, fontFamily: 'Inter_600SemiBold' },
 
-  footer: { paddingHorizontal: 16, paddingBottom: 8 },
+  footer: { paddingHorizontal: 16, paddingTop: 24, paddingBottom: 0, backgroundColor: '#fff' },
+
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    justifyContent: 'flex-end',
+  },
+  successSheet: {
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingTop: 32,
+    paddingBottom: 40,
+    paddingHorizontal: 24,
+    alignItems: 'center',
+  },
+  checkCircle: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    backgroundColor: '#22C55E',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+  successTitle: {
+    fontSize: 18,
+    fontFamily: 'Inter_600SemiBold',
+    color: '#394347',
+    letterSpacing: 0,
+  },
+  successSub: {
+    fontSize: 14,
+    fontFamily: 'Inter_400Regular',
+    color: '#667C85',
+    marginTop: 6,
+    letterSpacing: 0,
+  },
+  doneBtn: {
+    marginTop: 24,
+    backgroundColor: '#00A1E5',
+    borderRadius: 12,
+    paddingVertical: 14,
+    paddingHorizontal: 48,
+  },
+  doneBtnText: {
+    fontSize: 16,
+    fontFamily: 'Inter_600SemiBold',
+    color: '#fff',
+    letterSpacing: 0,
+  },
 });
 
 export default SlotScreen;

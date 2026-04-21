@@ -56,6 +56,9 @@ export default function App() {
             options={{
               presentation: 'formSheet',
               sheetCornerRadius: 24,
+              sheetInitialDetentIndex: 0,
+              sheetDetents: ['fitToContents'],
+              contentStyle: { backgroundColor: '#fff' },
             }}
           />
           <Stack.Screen
@@ -64,6 +67,9 @@ export default function App() {
             options={{
               presentation: 'formSheet',
               sheetCornerRadius: 24,
+              sheetInitialDetentIndex: 0,
+              sheetDetents: ['fitToContents'],
+              contentStyle: { backgroundColor: '#fff' },
             }}
           />
           <Stack.Screen name="PaymentSuccess" component={PaymentSuccessScreen} />

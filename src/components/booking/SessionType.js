@@ -31,9 +31,10 @@ const SessionType = ({ value, onChange }) => (
 
 const styles = StyleSheet.create({
   heading: {
-    fontSize: 17,
-    fontFamily: 'Inter_700Bold',
-    color: colors.text,
+    fontSize: 16,
+    fontFamily: 'Inter_500Medium',
+    color: '#394347',
+    letterSpacing: 0,
     marginHorizontal: 16,
     marginTop: 24,
   },
@@ -42,22 +43,23 @@ const styles = StyleSheet.create({
     gap: 12,
     marginHorizontal: 16,
     marginTop: 12,
-    backgroundColor: '#E4F5FF',
-    borderRadius: 16,
-    padding: 8,
   },
   btn: {
-    flex: 1,
-    height: 80,
+    height: 58,
     borderWidth: 1,
-    borderColor: 'transparent',
-    borderRadius: 10,
-    backgroundColor: 'transparent',
+    borderColor: '#EAECF0',
+    borderRadius: 8,
+    backgroundColor: '#F2F4F7',
     alignItems: 'center',
     justifyContent: 'center',
+    paddingTop: 6,
+    paddingBottom: 6,
+    paddingLeft: 20,
+    paddingRight: 20,
+    gap: 2,
   },
-  btnActive: { borderColor: colors.primary, backgroundColor: '#fff' },
-  label: { fontSize: 13, color: colors.text, marginTop: 4, fontFamily: 'Inter_400Regular' },
+  btnActive: { borderColor: '#00A1E5', backgroundColor: '#E6F6FC' },
+  label: { fontSize: 12, fontFamily: 'Inter_400Regular', color: '#394347', letterSpacing: 0, textAlign: 'center' },
 });
 
 export default SessionType;

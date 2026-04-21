@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     marginHorizontal: 16,
-    marginTop: 24,
+    marginTop: 32,
     paddingVertical: 14,
     borderWidth: 1,
     borderColor: colors.border,
@@ -35,10 +35,11 @@ const styles = StyleSheet.create({
   item: { alignItems: 'center', flex: 1 },
   label: {
     fontSize: 12,
-    color: colors.subText,
+    fontFamily: 'Inter_400Regular',
+    color: '#667C85',
+    letterSpacing: 0,
     textAlign: 'center',
     marginTop: 6,
-    lineHeight: 16,
   },
 });
 
