@@ -7,6 +7,7 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 const CHIPS = [
@@ -30,7 +31,10 @@ const getInitials = (name = '') => {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 };
 
-const ReviewScreen = ({ expert, onClose, onSubmit }) => {
+const ReviewScreen = ({ expert: expertProp, onClose, onSubmit, route, navigation }) => {
+  const expert = expertProp ?? route?.params?.expert;
+  const handleClose = onClose ?? (() => navigation?.goBack());
+  const handleSubmitNav = onSubmit ?? (() => navigation?.reset({ index: 0, routes: [{ name: 'Home' }] }));
   const [rating, setRating] = useState(0);
   const [feedback, setFeedback] = useState('');
   const [activeChips, setActiveChips] = useState([]);
@@ -43,137 +47,143 @@ const ReviewScreen = ({ expert, onClose, onSubmit }) => {
 
   const handleSubmit = () => {
     if (rating === 0) return;
-    onSubmit();
+    handleSubmitNav();
   };
 
   return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.contentContainer}
-      showsVerticalScrollIndicator={false}
-      keyboardShouldPersistTaps="handled"
-    >
-      {/* Review Card */}
-      <View style={styles.card}>
-        {/* Header */}
-        <View style={styles.header}>
-          <View style={styles.headerTextBlock}>
-            <Text style={styles.headerTitle}>Rate your session</Text>
-            <Text style={styles.headerSubtitle}>with {expert?.name || 'Expert'}</Text>
-          </View>
-          <TouchableOpacity onPress={onClose} hitSlop={8}>
-            <Ionicons name="close" size={24} color="#394347" />
-          </TouchableOpacity>
-        </View>
-
-        {/* Star Rating */}
-        <View style={styles.starsRow}>
-          {[1, 2, 3, 4, 5].map((star) => (
-            <TouchableOpacity
-              key={star}
-              onPress={() => setRating(star)}
-              activeOpacity={0.7}
-            >
-              <Ionicons
-                name={star <= rating ? 'star' : 'star-outline'}
-                size={32}
-                color={star <= rating ? '#00A1E5' : '#D1D5DB'}
-              />
-            </TouchableOpacity>
-          ))}
-        </View>
-
-        {/* Text Input */}
-        <TextInput
-          style={styles.textInput}
-          multiline
-          placeholder="Write your feedback about the session..."
-          placeholderTextColor="#9CA3AF"
-          value={feedback}
-          onChangeText={setFeedback}
-          textAlignVertical="top"
-        />
-
-        {/* Chips */}
-        <View style={styles.chipsRow}>
-          {CHIPS.map((chip) => {
-            const isActive = activeChips.includes(chip);
-            return (
-              <TouchableOpacity
-                key={chip}
-                style={[styles.chip, isActive && styles.chipActive]}
-                onPress={() => toggleChip(chip)}
-                activeOpacity={0.7}
-              >
-                <Text style={[styles.chipText, isActive && styles.chipTextActive]}>
-                  {chip}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        {/* Submit Button */}
-        <TouchableOpacity
-          style={[styles.submitButton, rating === 0 && styles.submitButtonDisabled]}
-          onPress={handleSubmit}
-          activeOpacity={rating === 0 ? 1 : 0.8}
+    <View style={styles.overlay}>
+      <SafeAreaView style={styles.sheet} edges={['bottom']}>
+        <ScrollView
+          style={styles.container}
+          contentContainerStyle={styles.contentContainer}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
         >
-          <Text style={styles.submitButtonText}>Submit Review</Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* Session Details Card */}
-      <View style={styles.detailsCard}>
-        <Text style={styles.detailsTitle}>Session Details</Text>
-
-        {/* Expert Row */}
-        <View style={styles.expertRow}>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{getInitials(expert?.name)}</Text>
-          </View>
-          <View style={styles.expertInfo}>
-            <Text style={styles.expertName}>{expert?.name || 'Expert'}</Text>
-            {expert?.tag && (
-              <View style={styles.tagChip}>
-                <Text style={styles.tagChipText}>{expert.tag}</Text>
+          {/* Review Card */}
+          <View style={styles.card}>
+            <View style={styles.header}>
+              <View style={styles.headerTextBlock}>
+                <Text style={styles.headerTitle}>Rate your session</Text>
+                <Text style={styles.headerSubtitle}>with {expert?.name || 'Expert'}</Text>
               </View>
-            )}
-          </View>
-        </View>
+              <TouchableOpacity onPress={handleClose} hitSlop={8}>
+                <Ionicons name="close" size={24} color="#394347" />
+              </TouchableOpacity>
+            </View>
 
-        {/* Divider */}
-        <View style={styles.divider} />
+            <View style={styles.starsRow}>
+              {[1, 2, 3, 4, 5].map((star) => (
+                <TouchableOpacity key={star} onPress={() => setRating(star)} activeOpacity={0.7}>
+                  <Ionicons
+                    name={star <= rating ? 'star' : 'star-outline'}
+                    size={32}
+                    color={star <= rating ? '#00A1E5' : '#D1D5DB'}
+                  />
+                </TouchableOpacity>
+              ))}
+            </View>
 
-        {/* Detail Rows */}
-        {SESSION_DETAILS.map(({ icon, text }) => (
-          <View key={icon} style={styles.detailRow}>
-            <Ionicons name={icon} size={18} color="#667C85" />
-            <Text style={styles.detailText}>{text}</Text>
+            <TextInput
+              style={styles.textInput}
+              multiline
+              placeholder="Write your feedback about the session..."
+              placeholderTextColor="#9CA3AF"
+              value={feedback}
+              onChangeText={setFeedback}
+              textAlignVertical="top"
+            />
+
+            <View style={styles.chipsRow}>
+              {CHIPS.map((chip) => {
+                const isActive = activeChips.includes(chip);
+                return (
+                  <TouchableOpacity
+                    key={chip}
+                    style={[styles.chip, isActive && styles.chipActive]}
+                    onPress={() => toggleChip(chip)}
+                    activeOpacity={0.7}
+                  >
+                    <Text style={[styles.chipText, isActive && styles.chipTextActive]}>{chip}</Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+
+            <TouchableOpacity
+              style={[styles.submitButton, rating === 0 && styles.submitButtonDisabled]}
+              onPress={handleSubmit}
+              activeOpacity={rating === 0 ? 1 : 0.8}
+            >
+              <Text style={styles.submitButtonText}>Submit Review</Text>
+            </TouchableOpacity>
           </View>
-        ))}
-      </View>
-    </ScrollView>
+
+          <View style={styles.sectionDivider} />
+
+          {/* Session Details Card */}
+          <View style={styles.detailsCard}>
+            <Text style={styles.detailsTitle}>Session Details</Text>
+
+            <View style={styles.expertRow}>
+              <View style={styles.avatar}>
+                <Text style={styles.avatarText}>{getInitials(expert?.name)}</Text>
+              </View>
+              <View style={styles.expertInfo}>
+                <Text style={styles.expertName}>{expert?.name || 'Expert'}</Text>
+                {expert?.tag && (
+                  <View style={styles.tagChip}>
+                    <Text style={styles.tagChipText}>{expert.tag}</Text>
+                  </View>
+                )}
+              </View>
+            </View>
+
+            <View style={styles.divider} />
+
+            {SESSION_DETAILS.map(({ icon, text }) => (
+              <View key={icon} style={styles.detailRow}>
+                <Ionicons name={icon} size={18} color="#667C85" />
+                <Text style={styles.detailText}>{text}</Text>
+              </View>
+            ))}
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  overlay: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0,0,0,0.4)',
+  },
+  sheet: {
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    overflow: 'hidden',
+    maxHeight: '90%',
+  },
+  container: {
+    backgroundColor: '#fff',
   },
   contentContainer: {
-    padding: 16,
-    paddingBottom: 40,
+    padding: 20,
+    paddingBottom: 32,
     gap: 16,
+  },
+  sectionDivider: {
+    height: 1,
+    backgroundColor: '#EAECF0',
+    marginHorizontal: -20,
   },
 
   /* Review Card */
   card: {
     backgroundColor: '#fff',
-    borderRadius: 16,
-    padding: 20,
-    gap: 20,
+    gap: 16,
   },
   header: {
     flexDirection: 'row',
@@ -249,9 +259,9 @@ const styles = StyleSheet.create({
 
   /* Session Details Card */
   detailsCard: {
-    backgroundColor: '#fff',
+    backgroundColor: '#F9FAFB',
     borderRadius: 16,
-    padding: 20,
+    padding: 16,
     gap: 16,
   },
   detailsTitle: {

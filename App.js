@@ -12,6 +12,7 @@ import HomeScreen from './src/screens/HomeScreen';
 import ConsultScreen from './src/screens/ConsultScreen';
 import PaymentSuccessScreen from './src/screens/PaymentSuccessScreen';
 import CallScreen from './src/screens/CallScreen';
+import ReviewScreen from './src/screens/ReviewScreen';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -51,6 +52,11 @@ export default function App() {
           <Stack.Screen name="Consult" component={ConsultScreen} />
           <Stack.Screen name="PaymentSuccess" component={PaymentSuccessScreen} />
           <Stack.Screen name="Call" component={CallScreen} />
+          <Stack.Screen
+            name="Review"
+            component={ReviewScreen}
+            options={{ presentation: 'transparentModal', animation: 'slide_from_bottom' }}
+          />
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>

@@ -10,6 +10,8 @@ import ExpertListItem from '../components/consult/ExpertListItem';
 import BottomTabBar from '../components/home/BottomTabBar';
 import BookNowScreen from './BookNowScreen';
 import SlotScreen from './SlotScreen';
+import RazorpayModal from '../components/RazorpayModal';
+import PaymentSuccessScreen from './PaymentSuccessScreen';
 
 const EXPERTS = [
   {
@@ -60,6 +62,9 @@ const ConsultScreen = () => {
   const [showBooking, setShowBooking] = useState(false);
   const [showSlot, setShowSlot] = useState(false);
   const [slotAmount, setSlotAmount] = useState(null);
+  const [razorpayAmount, setRazorpayAmount] = useState(null);
+  // 'razorpay' | 'success' | null
+  const [paymentStep, setPaymentStep] = useState(null);
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -107,7 +112,8 @@ const ConsultScreen = () => {
                 }}
                 onPay={(amount) => {
                   setShowBooking(false);
-                  navigation.navigate('PaymentSuccess', { expert: bookingExpert, amount });
+                  setRazorpayAmount(amount);
+                  setPaymentStep('razorpay');
                 }}
               />
             )}
@@ -133,6 +139,31 @@ const ConsultScreen = () => {
           </View>
         </View>
       </Modal>
+
+      <Modal visible={paymentStep !== null} animationType="slide" transparent>
+        <View style={styles.modalOverlay}>
+          <View style={paymentStep === 'success' ? styles.modalSheet : styles.razorpaySheet}>
+            {bookingExpert && paymentStep === 'razorpay' && (
+              <RazorpayModal
+                amount={razorpayAmount}
+                expert={bookingExpert}
+                onClose={() => setPaymentStep(null)}
+                onSuccess={() => setPaymentStep('success')}
+              />
+            )}
+            {bookingExpert && paymentStep === 'success' && (
+              <PaymentSuccessScreen
+                expert={bookingExpert}
+                amount={razorpayAmount}
+                onNavigateToCall={() => {
+                  setPaymentStep(null);
+                  navigation.navigate('Call', { expert: bookingExpert, amount: razorpayAmount });
+                }}
+              />
+            )}
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };
@@ -146,6 +177,12 @@ const styles = StyleSheet.create({
   },
   modalSheet: {
     maxHeight: '90%',
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    overflow: 'hidden',
+  },
+  razorpaySheet: {
     backgroundColor: '#fff',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,

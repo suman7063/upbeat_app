@@ -5,11 +5,9 @@ import {
   Image,
   TouchableOpacity,
   StyleSheet,
-  SafeAreaView,
-  Modal,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import ReviewScreen from './ReviewScreen';
 
 const INITIAL_SECONDS = 20 * 60; // 20 minutes
 
@@ -22,7 +20,6 @@ const formatTime = (totalSeconds) => {
 const CallScreen = ({ route, navigation }) => {
   const { expert } = route.params || {};
   const [secondsLeft, setSecondsLeft] = useState(INITIAL_SECONDS);
-  const [showReview, setShowReview] = useState(false);
 
   const timerRef = useRef(null);
 
@@ -39,13 +36,14 @@ const CallScreen = ({ route, navigation }) => {
     return () => clearInterval(timerRef.current);
   }, []);
 
-  const minsLeft = Math.floor(secondsLeft / 60);
-  const secsLeft = secondsLeft % 60;
   const timeDisplay = formatTime(secondsLeft);
 
   const handleEnd = () => {
     clearInterval(timerRef.current);
-    setShowReview(true);
+    navigation.reset({
+      index: 1,
+      routes: [{ name: 'Home' }, { name: 'Review', params: { expert } }],
+    });
   };
 
   return (
@@ -109,16 +107,6 @@ const CallScreen = ({ route, navigation }) => {
         </View>
       </View>
 
-      <Modal visible={showReview} animationType="slide">
-        <ReviewScreen
-          expert={expert}
-          onClose={() => setShowReview(false)}
-          onSubmit={() => {
-            setShowReview(false);
-            navigation.popToTop();
-          }}
-        />
-      </Modal>
     </SafeAreaView>
   );
 };

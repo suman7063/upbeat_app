@@ -1,11 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, Image, TouchableOpacity, StyleSheet, Animated, Easing } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
 
-const PaymentSuccessScreen = ({ route, navigation }) => {
-  const { expert, amount } = route.params;
+const PaymentSuccessScreen = ({ expert, amount, onNavigateToCall }) => {
   const [countdown, setCountdown] = useState(10);
   const spin = useRef(new Animated.Value(0)).current;
 
@@ -21,7 +19,10 @@ const PaymentSuccessScreen = ({ route, navigation }) => {
   }, [spin]);
 
   useEffect(() => {
-    if (countdown <= 0) return;
+    if (countdown <= 0) {
+      onNavigateToCall();
+      return;
+    }
     const id = setTimeout(() => setCountdown(countdown - 1), 1000);
     return () => clearTimeout(id);
   }, [countdown]);
@@ -32,7 +33,7 @@ const PaymentSuccessScreen = ({ route, navigation }) => {
   });
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+    <View style={styles.container}>
       {/* Success Card */}
       <View style={styles.successCard}>
         <View style={styles.checkCircle}>
@@ -65,23 +66,21 @@ const PaymentSuccessScreen = ({ route, navigation }) => {
         <Text style={styles.rescheduleSub}>
           You can schedule your call up to 5 days in advance
         </Text>
-        <TouchableOpacity onPress={() => navigation.navigate('Call', { expert, amount })}>
-
+        <TouchableOpacity onPress={onNavigateToCall}>
           <Text style={styles.holdLink}>Hold & schedule call</Text>
         </TouchableOpacity>
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff', paddingHorizontal: 16 },
+  container: { backgroundColor: '#fff', paddingHorizontal: 16, paddingTop: 24, paddingBottom: 32 },
   successCard: {
     backgroundColor: '#E8F5E9',
     borderRadius: 16,
     padding: 30,
     alignItems: 'center',
-    marginTop: 16,
   },
   checkCircle: {
     width: 90,
