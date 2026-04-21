@@ -12,7 +12,7 @@ const ExpertCard = ({ expert }) => (
     </View>
     <Text style={styles.exp}>Experience: {expert.exp}</Text>
     <Text style={styles.rating}>
-      <Ionicons name="star" size={12} color={colors.primary} /> {expert.rating} | {expert.reviews} Reviews
+      <Ionicons name="star" size={13} color="#8AD4F3" /> {expert.rating} | {expert.reviews} Reviews
     </Text>
     <TouchableOpacity style={styles.btn}>
       <Text style={styles.btnText}>Consult @{expert.price}/min</Text>
@@ -31,27 +31,32 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   img: { width: 70, height: 70, borderRadius: 35, marginBottom: 8 },
-  name: { fontSize: 16, fontFamily: 'Inter_700Bold', color: colors.text },
+  name: { fontSize: 14, fontFamily: 'Inter_500Medium', color: '#394347', letterSpacing: 0 },
   tag: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
+    borderRadius: 4,
+    paddingTop: 4,
+    paddingBottom: 4,
+    paddingLeft: 8,
+    paddingRight: 8,
     marginTop: 4,
+    backgroundColor: '#F2F4F7',
   },
-  tagText: { fontSize: 11, color: colors.subText },
-  exp: { fontSize: 12, color: colors.subText, marginTop: 6 },
-  rating: { fontSize: 12, color: colors.subText, marginTop: 2 },
+  tagText: { fontSize: 11, color: colors.subText, fontFamily: 'Inter_400Regular' },
+  exp: { fontSize: 11, fontFamily: 'Inter_400Regular', color: '#667C85', letterSpacing: 0, marginTop: 6 },
+  rating: { fontSize: 12, fontFamily: 'Inter_400Regular', color: '#667C85', letterSpacing: 0, marginTop: 2 },
   btn: {
     borderWidth: 1,
-    borderColor: colors.primary,
+    borderColor: '#8AD4F3',
     borderRadius: 8,
-    paddingVertical: 6,
-    paddingHorizontal: 10,
+    paddingTop: 6,
+    paddingBottom: 6,
+    paddingLeft: 12,
+    paddingRight: 12,
     marginTop: 8,
+    backgroundColor: '#FFFFFF',
+    gap: 10,
   },
-  btnText: { color: colors.primary, fontSize: 12, fontFamily: 'Inter_600SemiBold' },
+  btnText: { color: colors.primary, fontSize: 12, fontFamily: 'Inter_400Regular' },
 });
 
 export default ExpertCard;
